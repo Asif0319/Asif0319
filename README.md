@@ -43,22 +43,35 @@ I have studied the **seven layers of the OSI model** and learned/practiced core 
 
 *These are academic and lab learning areas, not claims of professional network-administration experience.*
 
-## Research | XGBoost Machine Unlearning
+## Research | Backdoor Unlearning & Data Repair in XGBoost
 
-### Shard-Based Backdoor Removal on the UNSW-NB15 Dataset
+**Final Year Design Project (FYDP) · Machine Learning Security · Ongoing**
 
-As part of my Final Year Design Project, I studied whether selected poisoned training records could be removed from an XGBoost-based network intrusion detection model without retraining the entire ensemble.
+My research investigates methods for removing or mitigating backdoor behaviour in XGBoost-based network intrusion detection models using the UNSW-NB15 dataset. The work has progressed from shard-based selective unlearning to suspicious-row detection and data repair in a whole-model, no-shards setting.
 
-**Research workflow**
-1. Prepared the UNSW-NB15 dataset for binary Normal/Attack classification.
-2. Created a synthetic backdoor trigger and measured its Attack Success Rate (ASR).
-3. Explored a SISA-inspired approach using data shards and slices.
-4. Removed poisoned records and selectively retrained the affected shard.
-5. Compared model utility, ASR, and training time against full retraining.
+### Experiment Progress Map
 
-**Selected 1-slice shard-based validation results**
+<p align="center">
+  <a href="assets/fydp-experiment-progress.png">
+    <img src="assets/fydp-experiment-progress.png" alt="FYDP research progress map: dataset preparation, sharded XGBoost-Forget, whole-model follow-up, BCR detection and Random Forest data repair, and comparative test metrics" width="850" />
+  </a>
+</p>
 
-| Metric | Result |
+<p align="center"><a href="assets/fydp-experiment-progress.png"><b>Open the full-resolution experiment map →</b></a></p>
+
+*Research progress snapshot, not a final thesis report. The map covers previously completed or presented experiments and excludes four newer packaged experiments: Iterative RF, KNN, Ensemble Label, and Iterative BCR.*
+
+### Research workflow
+
+- Dataset preparation and evaluation using UNSW-NB15 and XGBoost.
+- SISA-inspired sharding, slicing and selective retraining with XGBoost-Forget.
+- Whole-model unlearning follow-up and BCR suspicious-row detection.
+- Random Forest feature reconstruction using trusted clean reference data.
+- Comparison of known- and unknown-feature repair, feature-only repair, and combined feature repair with label verification/correction.
+
+### Earlier phase — Shard-based unlearning
+
+| Selected 1-slice validation metric | Result |
 |---|---:|
 | Affected shard ASR before unlearning | 100.00% |
 | Affected shard ASR after unlearning | 0.09% |
@@ -66,11 +79,27 @@ As part of my Final Year Design Project, I studied whether selected poisoned tra
 | Unlearned ensemble F1 score | 93.21% |
 | Unlearned ensemble ASR | 0.11% |
 
-**Test-set and timing observations**
-- Test ASR after unlearning: 0.03% for the affected shard; clean ensemble test ASR: 0.02%.
-- Repeated selective-unlearning runs took 2.19–4.43 seconds, compared with 13.19–27.84 seconds for full retraining (approximately 3–6× faster in those recorded runs).
+On the test split, the affected shard's ASR after unlearning was 0.03%. Repeated selective-unlearning runs took 2.19–4.43 seconds, compared with 13.19–27.84 seconds for full retraining.
 
-> These figures describe the recorded 1-slice shard-based experiment. A separate whole-model follow-up remains under investigation, so the results should not be interpreted as proof that every form of model-wide backdoor can be removed.
+### Current phase — BCR detection and data repair (no shards)
+
+| Model / approach | Test F1 (%) | Trigger ASR (%) |
+|---|---:|---:|
+| Clean oracle baseline | 80.516 | 0.174 |
+| Poisoned XGBoost | 80.637 | 99.995 |
+| Label-only BCR | 80.695 | 87.006 |
+| Unknown RF feature-only | 81.008 | 26.652 |
+| Unknown RF combined | 80.968 | 25.103 |
+| Known RF feature-only | 80.809 | 35.257 |
+| Known RF combined | 81.121 | 25.082 |
+
+ASR = Attack Success Rate. In the no-shards repair experiment, combined Random Forest repair reduced trigger ASR substantially while maintaining F1 around 81%. Residual ASR remained, so these findings do not establish complete backdoor removal.
+
+**Key research insight:** Earlier shard-level unlearning results did not automatically generalize to whole-model unlearning. This motivated the transition toward BCR detection and data-repair methods.
+
+**Technologies & methods:** Python · XGBoost · Random Forest · UNSW-NB15 · Machine Unlearning · BCR · Model Evaluation
+
+> This research is ongoing. Results are specific to the recorded experimental settings and may change as the remaining experiments are evaluated.
 
 ## Featured Projects
 
