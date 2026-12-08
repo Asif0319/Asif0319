@@ -5,6 +5,7 @@
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=17&pause=1200&color=67E8F9&center=true&vCenter=true&width=760&lines=CSE+Undergraduate+at+United+International+University;Exploring+Computer+Networking+%26+Cybersecurity;Researching+Machine+Unlearning+and+AI+Security;Learning+by+building%2C+testing%2C+and+sharing" alt="Typing introduction" />
   <br />
   <a href="https://github.com/Asif0319"><img src="https://img.shields.io/badge/GitHub-Asif0319-111827?style=for-the-badge&logo=github" alt="GitHub" /></a>
+  <a href="https://www.linkedin.com/in/shahrier-islam-5a8869447/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="https://asif0319.github.io/Asif0319/#home"><img src="https://img.shields.io/badge/Portfolio-Visit-0891B2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
   <a href="https://github.com/Asif0319?tab=repositories"><img src="https://img.shields.io/badge/Repositories-Explore-0F766E?style=for-the-badge&logo=github" alt="Repositories" /></a>
 </div>
