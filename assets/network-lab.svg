@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" role="img" aria-labelledby="title desc">
+  <title id="title">Computer Networks Lab Learning Map</title>
+  <desc id="desc">Conceptual diagram linking clients through a switch and router to a server, with DHCP, ACL, NAT, static routing, dynamic routing and the OSI model.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1b30"/>
+      <stop offset="1" stop-color="#102b45"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect x="2" y="2" width="1096" height="426" rx="22" fill="url(#panel)" stroke="#294763" stroke-width="2"/>
+  <text x="34" y="42" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="21" font-weight="700">COMPUTER NETWORKS · LAB LEARNING MAP</text>
+  <text x="34" y="67" fill="#94a3b8" font-family="Arial, sans-serif" font-size="13">A conceptual view of the networking topics studied and practiced</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="34" y="100" width="230" height="265" rx="14" fill="#0b1728" stroke="#35516c"/>
+    <text x="54" y="130" fill="#67e8f9" font-size="16" font-weight="700">OSI MODEL</text>
+    <g font-size="13" fill="#e2e8f0">
+      <rect x="54" y="148" width="190" height="25" rx="5" fill="#164e63"/><text x="66" y="166">7 · Application</text>
+      <rect x="54" y="178" width="190" height="25" rx="5" fill="#155e75"/><text x="66" y="196">6 · Presentation</text>
+      <rect x="54" y="208" width="190" height="25" rx="5" fill="#0e7490"/><text x="66" y="226">5 · Session</text>
+      <rect x="54" y="238" width="190" height="25" rx="5" fill="#0369a1"/><text x="66" y="256">4 · Transport</text>
+      <rect x="54" y="268" width="190" height="25" rx="5" fill="#1d4ed8"/><text x="66" y="286">3 · Network</text>
+      <rect x="54" y="298" width="190" height="25" rx="5" fill="#4338ca"/><text x="66" y="316">2 · Data Link</text>
+      <rect x="54" y="328" width="190" height="25" rx="5" fill="#5b21b6"/><text x="66" y="346">1 · Physical</text>
+    </g>
+    <g stroke="#67e8f9" stroke-width="2.5" fill="none">
+      <path d="M264 232H315"/><path d="M455 232H500"/><path d="M650 232H705"/>
+    </g>
+    <g fill="#67e8f9">
+      <path d="M308 226L318 232L308 238Z"/><path d="M493 226L503 232L493 238Z"/><path d="M698 226L708 232L698 238Z"/>
+    </g>
+    <rect x="320" y="175" width="135" height="114" rx="12" fill="#102c43" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="387" y="207" text-anchor="middle" fill="#a5f3fc" font-size="15" font-weight="700">CLIENTS</text>
+    <g fill="#cbd5e1">
+      <rect x="344" y="221" width="32" height="24" rx="3" fill="#1e3a5f"/><rect x="398" y="221" width="32" height="24" rx="3" fill="#1e3a5f"/>
+      <path d="M340 250H380M394 250H434" stroke="#94a3b8" stroke-width="2"/>
+      <text x="387" y="274" text-anchor="middle" font-size="11">DHCP clients</text>
+    </g>
+    <rect x="505" y="175" width="145" height="114" rx="12" fill="#102c43" stroke="#818cf8" stroke-width="1.5"/>
+    <text x="577" y="207" text-anchor="middle" fill="#c7d2fe" font-size="15" font-weight="700">SWITCH</text>
+    <g stroke="#a5b4fc" stroke-width="2"><path d="M530 224H624M530 238H624M530 252H624"/></g>
+    <g fill="#a5b4fc"><circle cx="535" cy="224" r="3"/><circle cx="535" cy="238" r="3"/><circle cx="535" cy="252" r="3"/><circle cx="619" cy="224" r="3"/><circle cx="619" cy="238" r="3"/><circle cx="619" cy="252" r="3"/></g>
+    <rect x="710" y="175" width="150" height="114" rx="12" fill="#102c43" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="785" y="207" text-anchor="middle" fill="#a5f3fc" font-size="15" font-weight="700">ROUTER</text>
+    <circle cx="785" cy="243" r="20" fill="none" stroke="#67e8f9" stroke-width="2"/>
+    <path d="M767 243H803M785 225V261M773 231L797 255M797 231L773 255" stroke="#67e8f9" stroke-width="2"/>
+    <rect x="920" y="175" width="145" height="114" rx="12" fill="#102c43" stroke="#818cf8" stroke-width="1.5"/>
+    <text x="992" y="207" text-anchor="middle" fill="#c7d2fe" font-size="15" font-weight="700">SERVER</text>
+    <rect x="962" y="222" width="60" height="10" rx="3" fill="#334155"/><rect x="962" y="239" width="60" height="10" rx="3" fill="#334155"/><rect x="962" y="256" width="60" height="10" rx="3" fill="#334155"/>
+    <circle cx="1014" cy="227" r="2" fill="#4ade80"/><circle cx="1014" cy="244" r="2" fill="#4ade80"/><circle cx="1014" cy="261" r="2" fill="#4ade80"/>
+    <path d="M860 232H915" stroke="#67e8f9" stroke-width="2.5" fill="none"/><path d="M908 226L918 232L908 238Z" fill="#67e8f9"/>
+    <g>
+      <rect x="320" y="315" width="155" height="42" rx="8" fill="#12384a" stroke="#0e7490"/>
+      <text x="397" y="341" text-anchor="middle" fill="#a5f3fc" font-size="13" font-weight="700">DHCP</text>
+      <rect x="490" y="315" width="155" height="42" rx="8" fill="#20264b" stroke="#4f46e5"/>
+      <text x="567" y="341" text-anchor="middle" fill="#c7d2fe" font-size="13" font-weight="700">ACL</text>
+      <rect x="660" y="315" width="155" height="42" rx="8" fill="#12384a" stroke="#0e7490"/>
+      <text x="737" y="341" text-anchor="middle" fill="#a5f3fc" font-size="13" font-weight="700">NAT</text>
+      <rect x="830" y="315" width="235" height="42" rx="8" fill="#20264b" stroke="#4f46e5"/>
+      <text x="947" y="341" text-anchor="middle" fill="#c7d2fe" font-size="13" font-weight="700">STATIC &amp; DYNAMIC ROUTING</text>
+    </g>
+    <text x="34" y="400" fill="#94a3b8" font-size="12">Concept illustration only · Not a device configuration or a record of a specific lab topology</text>
+  </g>
+</svg>
