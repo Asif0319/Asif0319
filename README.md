@@ -44,31 +44,32 @@ I have studied the **seven layers of the OSI model** and learned/practiced core 
 
 ## Research | XGBoost Machine Unlearning
 
-### Backdoor Removal on the UNSW-NB15 Network Intrusion Dataset
+### Shard-Based Backdoor Removal on the UNSW-NB15 Dataset
 
-For my Final Year Design Project (FYDP), I investigated whether selected poisoned training records could be removed from an XGBoost-based network intrusion detection model without retraining the entire ensemble.
+As part of my Final Year Design Project, I studied whether selected poisoned training records could be removed from an XGBoost-based network intrusion detection model without retraining the entire ensemble.
 
 **Research workflow**
 1. Prepared the UNSW-NB15 dataset for binary Normal/Attack classification.
 2. Created a synthetic backdoor trigger and measured its Attack Success Rate (ASR).
-3. Explored a SISA-inspired design using data shards and slices.
+3. Explored a SISA-inspired approach using data shards and slices.
 4. Removed poisoned records and selectively retrained the affected shard.
-5. Compared ASR, predictive performance, and training time with full retraining.
+5. Compared model utility, ASR, and training time against full retraining.
 
-**Selected results from the shard-based experiments**
+**Selected 1-slice shard-based validation results**
 
-| Metric | 1-slice | 3-slice |
-|---|---:|---:|
-| Backdoor ASR before unlearning | 100.00% | 100.00% |
-| Affected-shard ASR after unlearning | **0.03%** | **0.51%** |
-| Unlearned ensemble accuracy | 82.87% | 82.96% |
-| Unlearned ensemble F1 score | 80.36% | 80.49% |
-| Median selective-unlearning time | 2.56 s | 2.58 s |
-| Speed-up vs. full retraining | 5.90× | 6.05× |
+| Metric | Result |
+|---|---:|
+| Affected shard ASR before unlearning | 100.00% |
+| Affected shard ASR after unlearning | 0.09% |
+| Unlearned ensemble accuracy | 93.25% |
+| Unlearned ensemble F1 score | 93.21% |
+| Unlearned ensemble ASR | 0.11% |
 
-**A useful negative result:** In a separate no-shard experiment, approximate leaf-value refreshing did not effectively remove the backdoor: the unlearned model's ASR remained 97.90%. This reinforced the need to evaluate forgetting directly instead of relying on accuracy alone.
+**Test-set and timing observations**
+- Test ASR after unlearning: 0.03% for the affected shard; clean ensemble test ASR: 0.02%.
+- Repeated selective-unlearning runs took 2.19–4.43 seconds, compared with 13.19–27.84 seconds for full retraining (approximately 3–6× faster in those recorded runs).
 
-> This is a SISA-inspired research implementation using sharding, slicing, and selective retraining. It is not an exact reproduction of a published unlearning algorithm. Results are from the recorded experiments and should be interpreted within that experimental setup.
+> These figures describe the recorded 1-slice shard-based experiment. A separate whole-model follow-up remains under investigation, so the results should not be interpreted as proof that every form of model-wide backdoor can be removed.
 
 ## Featured Projects
 
