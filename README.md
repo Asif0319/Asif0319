@@ -49,6 +49,12 @@ I have studied the **seven layers of the OSI model** and learned/practiced core 
 
 My research investigates methods for removing or mitigating backdoor behaviour in XGBoost-based network intrusion detection models using the UNSW-NB15 dataset. The work has progressed from shard-based selective unlearning to suspicious-row detection and data repair in a whole-model, no-shards setting.
 
+### Run the Research Experiments
+
+[**View the research repository and run the notebooks in Google Colab →**](https://github.com/Asif0319/BCR-XGBoost-Backdoor-Unlearning)
+
+Four experiment notebooks are available: whole-model unlearning, BCR detection, integrated BCR-driven unlearning, and BCR-guided Random Forest data repair. The notebooks are provided for reproducibility; stored outputs were cleared and results have not been independently rerun for publication.
+
 ### Experiment Progress Map
 
 <p align="center">
