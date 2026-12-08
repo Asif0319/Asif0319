@@ -55,17 +55,11 @@ My research investigates methods for removing or mitigating backdoor behaviour i
 
 Four experiment notebooks are available: whole-model unlearning, BCR detection, integrated BCR-driven unlearning, and BCR-guided Random Forest data repair. The notebooks are provided for reproducibility; stored outputs were cleared and results have not been independently rerun for publication.
 
-### Experiment Progress Map
+### Unlearning Simulation
 
-<p align="center">
-  <a href="assets/fydp-experiment-progress.png">
-    <img src="assets/fydp-experiment-progress.png" alt="FYDP research progress map: dataset preparation, sharded XGBoost-Forget, whole-model follow-up, BCR detection and Random Forest data repair, and comparative test metrics" width="850" />
-  </a>
-</p>
+<p align="center"><img src="assets/unlearning-replay.svg" alt="Conceptual replay of affected-shard selective retraining: validation ASR falls from 100% to 0.09%" width="840" /></p>
 
-<p align="center"><a href="assets/fydp-experiment-progress.png"><b>Open the full-resolution experiment map →</b></a></p>
-
-*Research progress snapshot, not a final thesis report. The map covers previously completed or presented experiments and excludes four newer packaged experiments: Iterative RF, KNN, Ensemble Label, and Iterative BCR.*
+*Animated conceptual replay of recorded shard-based results, not live execution. [Run the original available experiment notebooks in Colab](https://github.com/Asif0319/BCR-XGBoost-Backdoor-Unlearning).*
 
 ### Research workflow
 
