@@ -53,7 +53,7 @@ My research investigates methods for removing or mitigating backdoor behaviour i
 
 [**View the research repository and run the notebooks in Google Colab →**](https://github.com/Asif0319/BCR-XGBoost-Backdoor-Unlearning)
 
-Four experiment notebooks are available: whole-model unlearning, BCR detection, integrated BCR-driven unlearning, and BCR-guided Random Forest data repair. The notebooks are provided for reproducibility; stored outputs were cleared and results have not been independently rerun for publication.
+Five experiment notebooks are available: original five-shard unlearning (1 vs 3 slices), whole-model unlearning, BCR detection, integrated BCR-driven unlearning, and BCR-guided Random Forest data repair. The notebooks are provided for reproducibility; stored outputs were cleared and results have not been independently rerun for publication.
 
 ### Unlearning Simulation
 
