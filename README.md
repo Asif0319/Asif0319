@@ -71,17 +71,27 @@ Five experiment notebooks are available: original five-shard unlearning (1 vs 3 
 
 ### Earlier phase — Shard-based unlearning
 
-<p align="center"><img src="assets/shard-validation-bars.svg" alt="Shard validation: Affected shard ASR — before 100.00%; Affected shard ASR — after 0.09%; Unlearned ensemble accuracy 93.25%; Unlearned ensemble F1 93.21%; Unlearned ensemble ASR 0.11%" width="840" /></p>
-
-*Animated visualization of recorded results, not live execution.*
+| Selected 1-slice validation metric | Result |
+|---|---:|
+| Affected shard ASR before unlearning | 100.00% |
+| Affected shard ASR after unlearning | 0.09% |
+| Unlearned ensemble accuracy | 93.25% |
+| Unlearned ensemble F1 score | 93.21% |
+| Unlearned ensemble ASR | 0.11% |
 
 On the test split, the affected shard's ASR after unlearning was 0.03%. Repeated selective-unlearning runs took 2.19–4.43 seconds, compared with 13.19–27.84 seconds for full retraining.
 
 ### Current phase — BCR detection and data repair (no shards)
 
-<p align="center"><img src="assets/no-shards-test-bars.svg" alt="No-shards test F1 and trigger ASR: Clean oracle baseline 80.516 0.174; Poisoned XGBoost 80.637 99.995; Label-only BCR 80.695 87.006; Unknown RF feature-only 81.008 26.652; Unknown RF combined 80.968 25.103; Known RF feature-only 80.809 35.257; Known RF combined 81.121 25.082" width="840" /></p>
-
-*Animated visualization of recorded results, not live execution.*
+| Model / approach | Test F1 (%) | Trigger ASR (%) |
+|---|---:|---:|
+| Clean oracle baseline | 80.516 | 0.174 |
+| Poisoned XGBoost | 80.637 | 99.995 |
+| Label-only BCR | 80.695 | 87.006 |
+| Unknown RF feature-only | 81.008 | 26.652 |
+| Unknown RF combined | 80.968 | 25.103 |
+| Known RF feature-only | 80.809 | 35.257 |
+| Known RF combined | 81.121 | 25.082 |
 
 ASR = Attack Success Rate. In the no-shards repair experiment, combined Random Forest repair reduced trigger ASR substantially while maintaining F1 around 81%. Residual ASR remained, so these findings do not establish complete backdoor removal.
 
