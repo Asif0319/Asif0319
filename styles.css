@@ -216,7 +216,7 @@ h2{font-size:clamp(34px,4.2vw,49px);line-height:1.2;letter-spacing:-2.2px;margin
   .about-layout,.network-details,.research-feature,.toolbox-layout,.journey-grid{grid-template-columns:1fr;gap:24px}
   .large-copy{font-size:19px}.about-main p:not(.large-copy){font-size:13px}
   .section-network,.section-projects,.section-journey{padding-top:70px;padding-bottom:70px}
-  .section-heading-row{display:block}.heading-aside{margin-top:20px}.network-panel{padding:10px}.network-panel-top{padding:5px 3px 10px}.network-diagram{min-width:550px;max-width:none;width:150%;transform:translateX(-15%)}
+  .section-heading-row{display:block}.heading-aside{margin-top:20px}.network-panel{padding:10px;overflow-x:auto}.network-panel-top{padding:5px 3px 10px}.network-diagram{min-width:640px;max-width:none;width:100%;transform:none}
   .topic-list{grid-template-columns:1fr}.osi-list{grid-template-columns:1fr 1fr}
   #research{padding-top:70px}.research-label{margin-top:17px}.research-feature{padding:22px}.research-intro h3{font-size:22px}
   .research-visual{min-height:260px}.results-heading{display:block}.result-context{display:block;margin-top:9px}
