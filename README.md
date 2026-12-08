@@ -97,7 +97,11 @@ A health and nutrition web application for organizing everyday wellness activiti
 
 [**View BitBite repository →**](https://github.com/Asif0319/Bitbite-Software)
 
-### 🤖 ESP32-CAM Surveillance Rover
+### 🤖 Smart Surveillance Rover (ESP32-CAM)
+
+<p align="center">
+  <img src="assets/smart-surveillance-rover.jpg" alt="Smart Surveillance Rover built with ESP32-CAM, ultrasonic and environmental sensors" width="320" />
+</p>
 
 A browser-controlled, battery-operated rover with a live camera stream and sensor-based environment monitoring.
 
