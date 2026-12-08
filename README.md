@@ -100,7 +100,7 @@ A health and nutrition web application for organizing everyday wellness activiti
 ### 🤖 Smart Surveillance Rover (ESP32-CAM)
 
 <p align="center">
-  <img src="assets/smart-surveillance-rover.jpg" alt="Smart Surveillance Rover built with ESP32-CAM, ultrasonic and environmental sensors" width="320" />
+  <img src="assets/smart-surveillance-rover-real.webp" alt="Real Smart Surveillance Rover prototype built with ESP32-CAM and sensors" width="400" />
 </p>
 
 A browser-controlled, battery-operated rover with a live camera stream and sensor-based environment monitoring.
