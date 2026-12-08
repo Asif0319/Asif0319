@@ -150,8 +150,8 @@ A browser-controlled, battery-operated rover with a live camera stream and senso
 ## GitHub Activity
 
 <div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Asif0319&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" alt="GitHub statistics" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Asif0319&layout=compact&theme=tokyonight&hide_border=true" alt="Most used languages" />
+  <img height="165" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Asif0319&theme=tokyonight" alt="GitHub statistics" />
+  <img height="165" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Asif0319&theme=tokyonight" alt="Most used languages" />
   <br />
   <img src="https://streak-stats.demolab.com?user=Asif0319&theme=tokyonight&hide_border=true" alt="GitHub contribution streak" />
 </div>
