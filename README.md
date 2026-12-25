@@ -44,30 +44,33 @@ I have studied the **seven layers of the OSI model** and learned/practiced core 
 
 *These are academic and lab learning areas, not claims of professional network-administration experience.*
 
-## Research | Backdoor Mitigation in XGBoost
+## Research | Backdoor Unlearning & Data Repair in XGBoost
 
-**Final Year Design Project (FYDP) · Machine Learning Security · United International University**
+**Final Year Design Project (FYDP) · Machine Learning Security · Ongoing**
 
-My research investigates the detection and mitigation of backdoor behaviour in XGBoost-based network intrusion detection using the UNSW-NB15 dataset. The work spans shard-based selective unlearning, BCR-guided suspicious-record detection, feature reconstruction, and ensemble-based label repair.
+My research investigates methods for removing or mitigating backdoor behaviour in XGBoost-based network intrusion detection models using the UNSW-NB15 dataset. The work has progressed from shard-based selective unlearning to suspicious-row detection and data repair in a whole-model, no-shards setting.
 
-### Public research showcase
+### Run the Research Experiments
 
-[**Explore the research overview, methodology, animated result charts, experiment comparison, and limitations →**](https://asif0319.github.io/Asif0319/research/bcr-xgboost/)
+[**View the research repository and run the notebooks in Google Colab →**](https://github.com/Asif0319/BCR-XGBoost-Backdoor-Unlearning)
 
-The showcase is documentation-only: it presents the research theme and recorded outcomes without exposing source notebooks or implementation code.
+Five experiment notebooks are available: original five-shard unlearning (1 vs 3 slices), whole-model unlearning, BCR detection, integrated BCR-driven unlearning, and BCR-guided Random Forest data repair. The notebooks are provided for reproducibility; stored outputs were cleared and results have not been independently rerun for publication.
 
-### Selected recorded result
+### Unlearning Simulation
 
-| Whole-model repair result | Reported final test value |
-|---|---:|
-| Poisoned XGBoost trigger ASR | 99.995% |
-| Ensemble label-repair trigger ASR | **0.806%** |
-| Ensemble label-repair F1 | 81.231% |
-| Ensemble label-repair accuracy | 83.913% |
+<p align="center"><img src="assets/unlearning-replay.svg" alt="Conceptual replay of affected-shard selective retraining: validation ASR falls from 100% to 0.09%" width="840" /></p>
 
-The ensemble label-repair experiment met the project's recorded ASR target of below 5%. The result indicates substantial mitigation, not zero residual backdoor risk.
+*Animated conceptual replay of recorded shard-based results, not live execution. [Run the original available experiment notebooks in Colab](https://github.com/Asif0319/BCR-XGBoost-Backdoor-Unlearning).*
 
-### Earlier phase — shard-based selective unlearning
+### Research workflow
+
+- Dataset preparation and evaluation using UNSW-NB15 and XGBoost.
+- SISA-inspired sharding, slicing and selective retraining with XGBoost-Forget.
+- Whole-model unlearning follow-up and BCR suspicious-row detection.
+- Random Forest feature reconstruction using trusted clean reference data.
+- Comparison of known- and unknown-feature repair, feature-only repair, and combined feature repair with label verification/correction.
+
+### Earlier phase — Shard-based unlearning
 
 | Selected 1-slice validation metric | Result |
 |---|---:|
@@ -77,11 +80,27 @@ The ensemble label-repair experiment met the project's recorded ASR target of be
 | Unlearned ensemble F1 score | 93.21% |
 | Unlearned ensemble ASR | 0.11% |
 
-On the test split, the affected shard's ASR after unlearning was 0.03%. Repeated selective-unlearning runs took 2.19–4.43 seconds, compared with 13.19–27.84 seconds for full retraining. These are shard-based results and are reported separately from the later whole-model repair experiments.
+On the test split, the affected shard's ASR after unlearning was 0.03%. Repeated selective-unlearning runs took 2.19–4.43 seconds, compared with 13.19–27.84 seconds for full retraining.
 
-**Technologies & methods:** Python · XGBoost · Random Forest · Extra Trees · Logistic Regression · UNSW-NB15 · Machine Unlearning · BCR · Model Evaluation
+### Current phase — BCR detection and data repair (no shards)
 
-> The implementation repository is private. The public showcase contains research documentation and recorded results only. Results are specific to the tested configurations and do not establish universal backdoor removal.
+| Model / approach | Test F1 (%) | Trigger ASR (%) |
+|---|---:|---:|
+| Clean oracle baseline | 80.516 | 0.174 |
+| Poisoned XGBoost | 80.637 | 99.995 |
+| Label-only BCR | 80.695 | 87.006 |
+| Unknown RF feature-only | 81.008 | 26.652 |
+| Unknown RF combined | 80.968 | 25.103 |
+| Known RF feature-only | 80.809 | 35.257 |
+| Known RF combined | 81.121 | 25.082 |
+
+ASR = Attack Success Rate. In the no-shards repair experiment, combined Random Forest repair reduced trigger ASR substantially while maintaining F1 around 81%. Residual ASR remained, so these findings do not establish complete backdoor removal.
+
+**Key research insight:** Earlier shard-level unlearning results did not automatically generalize to whole-model unlearning. This motivated the transition toward BCR detection and data-repair methods.
+
+**Technologies & methods:** Python · XGBoost · Random Forest · UNSW-NB15 · Machine Unlearning · BCR · Model Evaluation
+
+> This research is ongoing. Results are specific to the recorded experimental settings and may change as the remaining experiments are evaluated.
 
 ## Featured Projects
 
